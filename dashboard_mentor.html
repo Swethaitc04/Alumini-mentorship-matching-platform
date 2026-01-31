@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mentor Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="dashboard-header">
+        <h2>Mentor Dashboard – {{ user_name }}</h2>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="table-wrapper">
+        <h3>Pending Student Requests</h3>
+        <table>
+            <tr>
+                <th>Student</th>
+                <th>Interest Area</th>
+                <th>Action</th>
+            </tr>
+            {% for r in requests %}
+            <tr>
+                <td>{{ r.student_name }}</td>
+                <td>{{ r.interest_area }}</td>
+                <td>
+                    <form method="POST" action="/accept_request">
+                        <input type="hidden" name="request_id" value="{{ r.id }}">
+                        <input type="date" name="meeting_date" required>
+                        <input type="time" name="meeting_time" required>
+                        <button type="submit">Accept</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="table-wrapper">
+        <h3>Scheduled Meetings</h3>
+        <table>
+            <tr>
+                <th>Student</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+            {% for m in meetings %}
+            <tr>
+                <td>{{ m.student_name }}</td>
+                <td>{{ m.meeting_date }}</td>
+                <td>{{ m.meeting_time }}</td>
+                <td>{{ m.status }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

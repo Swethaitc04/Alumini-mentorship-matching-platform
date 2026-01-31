@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Signup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="center-page blue-bg">
+
+<div class="form-box">
+    <h2>Student Signup</h2>
+    <form method="POST">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <input type="text" name="qualification" placeholder="Qualification" required>
+        <input type="text" name="interests" placeholder="Interests" required>
+        <button type="submit">Sign Up</button>
+    </form>
+    <p>Already registered? <a href="/login/student">Login</a></p>
+</div>
+
+</body>
+</html>

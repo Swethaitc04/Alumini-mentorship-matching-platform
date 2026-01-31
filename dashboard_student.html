@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard">
+        <div class="dashboard-header">
+            <h2>Student Dashboard – {{ user_name }}</h2>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+
+        <div class="card-container">
+            <div class="card">
+                <h3>Mentor Assigned</h3>
+                <p>{{ mentor_name or "-" }}</p>
+            </div>
+            <div class="card">
+                <h3>Upcoming Meetings</h3>
+                <p>{{ upcoming_meetings }}</p>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <h3>My Meetings</h3>
+            <table>
+                <tr>
+                    <th>Mentor</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                </tr>
+                {% for r in meetings %}
+                <tr>
+                    <td>{{ r.mentor_name }}</td>
+                    <td>{{ r.status }}</td>
+                    <td>{{ r.meeting_date or "-" }}</td>
+                    <td>{{ r.meeting_time or "-" }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+    <div class="table-wrapper">
+    <h3>Request Mentorship</h3>
+
+    <form method="POST" action="/request_mentor" class="request-form">
+        <input type="hidden" name="mentor_id" value="{{ mentor_id }}">
+
+        <label>Area of Interest</label>
+        <input type="text" name="area_of_interest" placeholder="e.g. Data Science, Web Dev" required>
+
+        <button type="submit">Send Request</button>
+    </form>
+    <form action="/request_mentor" method="POST">
+        <label>Select Mentor</label>
+            <select name="mentor_id" required>
+                {% for mentor in mentors %}
+                <option value="{{ mentor.id }}">{{ mentor.name }}</option>
+                {% endfor %}
+            </select>
+
+        <label>Area of Interest</label>
+    <input type="text" name="area_of_interest" required>
+
+    <button type="submit">Send Request</button>
+</form>
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard">
+        <div class="admin-header">
+            <h2>Admin Dashboard – {{ user_name }}</h2>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+
+        <div class="admin-cards">
+            <div class="admin-card">
+                <h3>Total Students</h3>
+                <p>{{ total_students }}</p>
+            </div>
+            <div class="admin-card">
+                <h3>Total Mentors</h3>
+                <p>{{ total_mentors }}</p>
+            </div>
+            <div class="admin-card">
+                <h3>Total Requests</h3>
+                <p>{{ total_requests }}</p>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <h3>Registered Students</h3>
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Qualification</th>
+                    <th>Interests</th>
+                </tr>
+                {% for s in students %}
+                <tr>
+                    <td>{{ s.name }}</td>
+                    <td>{{ s.email }}</td>
+                    <td>{{ s.qualification }}</td>
+                    <td>{{ s.interests }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div class="table-wrapper">
+            <h3>Registered Mentors</h3>
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Expertise</th>
+                    <th>Experience</th>
+                </tr>
+                {% for m in mentors %}
+                <tr>
+                    <td>{{ m.name }}</td>
+                    <td>{{ m.email }}</td>
+                    <td>{{ m.expertise }}</td>
+                    <td>{{ m.experience }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div class="table-wrapper">
+            <h3>Mentorship Meeting Schedule & Performance</h3>
+            <table>
+                <tr>
+                    <th>Student</th>
+                    <th>Mentor</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                </tr>
+                {% for r in requests %}
+                <tr>
+                    <td>{{ r.student_name }}</td>
+                    <td>{{ r.mentor_name }}</td>
+                    <td>{{ r.status }}</td>
+                    <td>{{ r.meeting_date or "-" }}</td>
+                    <td>{{ r.meeting_time or "-" }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</body>
+</html>

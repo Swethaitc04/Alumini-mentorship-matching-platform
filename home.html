@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Alumni Mentorship System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="home-container">
+
+        <div class="navbar">
+            <h1>Alumni Mentorship System</h1>
+            <div class="nav-right">
+                <span>Welcome!</span>
+                
+            </div>
+        </div>
+
+        <div class="hero-section">
+            <h1>Welcome to Alumni Mentorship</h1>
+            <p>Connect, Learn, and Grow with Experienced Mentors from Your Alumni Network.</p>
+
+            <div class="buttons">
+                <a href="{{ url_for('login', role='student') }}" class="btn">Student Login</a>
+                <a href="{{ url_for('login', role='mentor') }}" class="btn">Mentor Login</a>
+                <a href="{{ url_for('login', role='admin') }}" class="btn admin-btn">Admin Login</a>
+                <a href="/signup/student" class="btn">Student Signup</a>
+                <a href="/signup/mentor" class="btn">Mentor Signup</a>
+
+            </div>
+        </div>
+
+        <div class="cards-container">
+            <div class="card">
+                <h3>Mentorship</h3>
+                <p>Connect students with experienced alumni for guidance.</p>
+            </div>
+            <div class="card">
+                <h3>Learning</h3>
+                <p>Attend mentorship sessions to gain knowledge and skills.</p>
+            </div>
+            <div class="card">
+                <h3>Growth</h3>
+                <p>Build strong networks and grow professionally.</p>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
